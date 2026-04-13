@@ -1,1 +1,447 @@
-/* Add your custom css here */
+/* The Header and Output */
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#output {
+  margin-top: 25px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  width: 100%;
+  margin: 20px auto;
+}
+
+/* Form Layout */
+
+.form-container {
+  width: 90%;
+  max-width: 450px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-row label {
+  width: 40%;
+  font-weight: 600;
+}
+
+.form-row input,
+.form-row select {
+  width: 60%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* Loan Term width */
+.form-row select {
+  width: 60% !important;
+}
+
+/* Fixes Toggles */
+
+.toggle-row label {
+  width: auto !important;
+  flex-shrink: 0 !important;
+}
+
+.toggle-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-height: 26px !important;
+  padding: 2px 0 !important;
+}
+
+.toggle-row .switch {
+  width: 38px !important;
+  height: 22px !important;
+  flex-shrink: 0 !important;
+  margin-left: 10px;
+}
+
+/* Buttons */
+
+button {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:not(.clear-btn):not(.undo-btn):not(.tab) {
+  background: #3b82f6;
+  color: white;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.clear-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.undo-btn {
+  background: #6b7280;
+  color: white;
+}
+
+/* Results */
+
+.results-layout {
+  width: 95%;
+  max-width: 1200px;
+  margin: 40px auto;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Chart Tabs */
+
+.chart-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  border: none;
+}
+
+body[data-theme="light"] .tab {
+  background: #ddd;
+  color: #333;
+}
+
+body[data-theme="dark"] .tab {
+  background: #2a2a2a;
+  color: #cccccc;
+}
+
+.tab.active {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+/* Chart Container */
+
+.chart-container {
+  background: #f5f5f5;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.chart-container.glass {
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 12px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.12);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  width: 100%;
+  height: 100% !important;
+  display: block;
+}
+
+.chart-container.glass,
+.chart-container.glass canvas {
+  transition-property: background-color, box-shadow, border-radius !important;
+}
+
+/* Stable chart height */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400px !important;
+  margin-bottom: 20px !important;
+}
+
+/* Canvas fills wrapper.  Prevents overstretching */
+.chart-container.glass canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px !important;
+  display: block;
+  transition: background-color 0.35s ease, border-radius 0.35s ease;
+}
+
+body[data-theme="dark"] .chart-container.glass {
+  background: rgba(30, 30, 30, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 0 14px rgba(255,255,255,0.06),
+    0 0 12px rgba(0,0,0,0.6);
+}
+
+body[data-theme="dark"] canvas {
+  background-color: #1e1e1e !important;
+}
+
+body[data-theme="light"] canvas {
+  background-color: #ffffff !important;
+}
+
+/* Table Panel */
+
+.table-panel {
+  display: block !important;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: auto !important;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Table */
+
+.amort-table {
+  width: 100% !important;
+  border-collapse: collapse;
+  table-layout: fixed !important;
+}
+
+/* Sticky header */
+.amort-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Header */
+.amort-table th {
+  background: #3b82f6 !important;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+  white-space: nowrap;
+}
+
+/* Balance column width */
+.amort-table th:last-child,
+.amort-table td:last-child {
+  width: 120px !important;
+}
+
+/* Cells */
+.amort-table td {
+  text-align: center;
+  padding: 10px;
+  border-right: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+
+.amort-table td:last-child,
+.amort-table th:last-child {
+  border-right: none;
+}
+
+/* Hover */
+.amort-table tbody tr:hover {
+  background-color: rgba(0,0,0,0.05) !important;
+}
+
+/* Table Light Mode */
+
+body[data-theme="light"] .amort-table td {
+  background: none !important;
+  color: #000 !important;
+}
+
+body[data-theme="light"] .amort-table tbody tr:nth-child(odd) {
+  background-color: #ffffff !important;
+}
+
+body[data-theme="light"] .amort-table tbody tr:nth-child(even) {
+  background-color: #f3f6fa !important;
+}
+
+/* Table Dark Mode */
+
+body[data-theme="dark"] .amort-table tbody tr:nth-child(odd) {
+  background-color: #2a2a2a !important;
+}
+
+body[data-theme="dark"] .amort-table tbody tr:nth-child(even) {
+  background-color: #333 !important;
+}
+
+body[data-theme="dark"] .amort-table td {
+  color: #fff !important;
+}
+
+/* Summary Care */
+
+.summary-card {
+  width: 95%;
+  max-width: 600px;
+  margin: 20px auto;
+  background: var(--card-bg, #f5f5f5);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.summary-card h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+body[data-theme="dark"] .summary-card {
+  background: #1e1e1e !important;
+  color: #f5f5f5 !important;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.08);
+}
+
+body[data-theme="dark"] .summary-row span {
+  color: #cccccc !important;
+}
+
+body[data-theme="dark"] .summary-row strong {
+  color: #ffffff !important;
+}
+
+body[data-theme="dark"] .summary-row {
+  border-bottom: 1px solid #444 !important;
+}
+
+/* Switch */
+
+.switch {
+  position: relative;
+  width: 46px !important;
+  height: 26px !important;
+  overflow: hidden;
+  border-radius: 22px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #777;
+  border-radius: 22px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background-color: #3b82f6;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+/* Mobile Option.  Need more testing. */
+
+@media (max-width: 768px) {
+  .results-layout {
+    flex-direction: column;
+  }
+
+  .charts-panel,
+  .table-panel {
+    width: 100%;
+    flex: 0 0 auto !important;
+  }
+
+  .chart-summary {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .summary-block {
+    flex: 1;
+  }
+
+  .amort-table th,
+  .amort-table td {
+    padding: 6px;
+    font-size: 0.85rem;
+  }
+
+  .summary-card {
+    padding: 15px;
+  }
+}
+
+/* Overides Themes */
+
+body[data-theme="light"] {
+  background-color: #ffffff !important;
+  color: #213547 !important;
+}
+
+body[data-theme="dark"] {
+  background-color: #242424 !important;
+  color: rgba(255, 255, 255, 0.87) !important;
+}
+
+/* Prevent canvas from animating width/height.  Issue with slow animation */
+.chart-container.glass canvas {
+  transition-property: background-color, border-radius !important;
+  transition-duration: 0.35s !important;
+  transition-timing-function: ease !important;
+}
